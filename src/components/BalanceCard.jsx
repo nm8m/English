@@ -22,7 +22,7 @@ export default function BalanceCard({ entries }) {
         role="img"
         aria-label={`${share}% of the total fines collected`}
       >
-        <span style={{ width: `${share}%` }} />
+        {share > 0 ? <span style={{ width: `${share}%` }} /> : null}
       </div>
       <dl className="balance-stats">
         <div>
