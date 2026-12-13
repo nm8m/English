@@ -1,0 +1,172 @@
+.fine-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 17px 19px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-soft);
+  text-align: left;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.fine-card:hover {
+  border-color: var(--color-hover-border);
+  box-shadow: 0 14px 28px rgba(23, 59, 67, 0.12);
+  transform: translateY(-2px);
+}
+
+.fine-card.is-paid {
+  background: var(--color-surface-accent);
+  border-color: var(--color-completed-border);
+}
+
+.fine-card.is-paid .fine-name {
+  color: var(--color-muted);
+}
+
+.fine-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.fine-badge {
+  padding: 6px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-badge-background);
+  color: var(--color-badge-text);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.fine-status {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.fine-status.due {
+  color: var(--color-badge-text);
+}
+
+.fine-status.paid {
+  color: var(--color-success);
+}
+
+.fine-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.fine-name {
+  font-family: "Space Grotesk", "Manrope", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.fine-meta {
+  margin-top: 4px;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.fine-amount {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  color: var(--color-ink);
+  font-family: "Space Grotesk", "Manrope", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.fine-amount span {
+  color: var(--color-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.fine-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.fine-button,
+.fine-edit,
+.fine-delete {
+  border: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.fine-button {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+.fine-button:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.fine-edit {
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-primary);
+}
+
+.fine-edit:hover {
+  border-color: var(--color-primary);
+}
+
+.fine-delete {
+  margin-left: auto;
+  background-color: var(--color-accent);
+  color: #fff;
+}
+
+.fine-delete:hover,
+.fine-delete.is-armed {
+  background-color: var(--color-accent-hover);
+}
+
+.fine-button:focus-visible,
+.fine-edit:focus-visible,
+.fine-delete:focus-visible {
+  outline: 3px solid rgba(239, 128, 104, 0.45);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .fine-row {
+    align-items: flex-start;
+  }
+
+  .fine-actions button {
+    flex: 1;
+    padding: 11px 10px;
+  }
+
+  .fine-delete {
+    margin-left: 0;
+  }
+}
